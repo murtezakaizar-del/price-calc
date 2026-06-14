@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Arcadia Selling Price Calculator</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Arcadia Selling Price Calculator</h1>
+      <p>Calculate profitable e-commerce selling prices and track landing costs.</p>
+    </div>
+    <button id="installBtn" class="ghost hidden">Install App</button>
+  </header>
+
+  <nav class="tabs" aria-label="App pages">
+    <button class="tab active" data-page="calculator">Calculator</button>
+    <button class="tab" data-page="items">Items</button>
+    <button class="tab" data-page="platforms">Platforms & Fees</button>
+  </nav>
+
+  <main>
+    <section id="calculator" class="page active-page">
+      <div class="card">
+        <h2>Main Calculator</h2>
+        <p class="muted">Input the item name, landing cost, platform, and profit percentage. The selling price updates automatically. Use the button below only when you want to save or update the item list.</p>
+
+        <div class="grid two">
+          <label>
+            Item name
+            <input id="calcItemName" list="itemNames" placeholder="e.g. Phone case" />
+            <datalist id="itemNames"></datalist>
+          </label>
+
+          <label>
+            Platform
+            <select id="platformSelect"></select>
+          </label>
+
+          <label>
+            Landing cost
+            <input id="calcCost" type="number" min="0" step="0.01" placeholder="0.00" />
+          </label>
+
+          <label>
+            Profit percentage of landing cost (%)
+            <input id="calcProfitPct" type="number" min="0" max="99" step="0.01" placeholder="0" />
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="addCalcItemBtn" class="secondary">Add to Item List</button>
+          <button id="clearCalcBtn" class="ghost">Clear</button>
+        </div>
+      </div>
+
+      <div class="result-card" id="resultCard">
+        <h2>Recommended Selling Price</h2>
+        <div id="sellingPrice" class="price">—</div>
+        <div id="profitCheck" class="profit-check"></div>
+        <div id="breakdown" class="breakdown"></div>
+      </div>
+    </section>
+
+    <section id="items" class="page">
+      <div class="card">
+        <h2>Item Landing Cost Tracker</h2>
+        <p class="muted">Update landing costs for individual items. Calculator entries are saved here only when you press “Add to Item List”.</p>
+        <div class="grid three">
+          <label>
+            Item name
+            <input id="itemName" placeholder="e.g. Wireless mouse" />
+          </label>
+          <label>
+            Landing cost
+            <input id="itemCost" type="number" min="0" step="0.01" placeholder="0.00" />
+          </label>
+          <label>
+            Notes
+            <input id="itemNotes" placeholder="Supplier, SKU, etc." />
+          </label>
+        </div>
+        <div class="actions">
+          <button id="saveItemBtn">Save item</button>
+          <button id="clearItemBtn" class="ghost">Clear</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-header">
+          <h2>Saved Items</h2>
+          <input id="itemSearch" placeholder="Search items..." />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Item</th><th>Landing cost</th><th>Notes</th><th>Updated</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="itemsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="platforms" class="page">
+      <div class="card">
+        <h2>Platform Fee Settings</h2>
+        <p class="muted">Add different e-commerce platforms. All fees are percentages of the selling price except shipping cost, which is a fixed cost for each platform.</p>
+        <div class="grid three">
+          <label>
+            Platform name
+            <input id="platformName" placeholder="e.g. Shopee" />
+          </label>
+          <label>
+            Commission fee (%)
+            <input id="commissionPct" type="number" min="0" max="99" step="0.01" placeholder="0" />
+          </label>
+          <label>
+            Transaction fee (%)
+            <input id="transactionPct" type="number" min="0" max="99" step="0.01" placeholder="0" />
+          </label>
+          <label>
+            Other fee (%)
+            <input id="otherPct" type="number" min="0" max="99" step="0.01" placeholder="0" />
+          </label>
+          <label>
+            Shipping cost
+            <input id="shippingCost" type="number" min="0" step="0.01" placeholder="0.00" />
+          </label>
+          <label>
+            Notes
+            <input id="platformNotes" placeholder="Category fee, voucher, etc." />
+          </label>
+        </div>
+        <div class="actions">
+          <button id="savePlatformBtn">Save platform</button>
+          <button id="clearPlatformBtn" class="ghost">Clear</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Saved Platforms</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Platform</th><th>Commission</th><th>Transaction</th><th>Other</th><th>Shipping</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="platformsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data is saved locally in this browser. Use GitHub Pages to host it as a PWA.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
